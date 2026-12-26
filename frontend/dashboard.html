@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="SpeakSmart AI Student Dashboard — frontend UI preview using clearly labeled demo data."
+    >
+    <title>Student Dashboard — SpeakSmart AI</title>
+
+    <!-- Reuse existing brand variables, buttons, cards, and icons -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Dashboard-specific layout and component styles -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body class="dashboard-page">
+
+    <!-- Dark backdrop shown behind the mobile sidebar drawer -->
+    <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+
+    <div class="dashboard-layout">
+
+        <!-- ========================================
+             1. Responsive Sidebar Navigation
+             ======================================== -->
+        <aside class="sidebar" id="sidebar" aria-label="Dashboard navigation">
+            <div class="sidebar-header">
+                <a href="index.html" class="brand-logo" aria-label="SpeakSmart AI Home">
+                    <img src="assets/logo.svg" alt="" width="34" height="34" aria-hidden="true">
+                    <span class="brand-text">SpeakSmart <span class="brand-accent">AI</span></span>
+                </a>
+
+                <button
+                    type="button"
+                    class="sidebar-close"
+                    id="sidebar-close"
+                    aria-label="Close navigation menu"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <div class="sidebar-mode-pill">Demo Data Mode</div>
+
+            <nav class="sidebar-nav" aria-label="Dashboard sections">
+                <ul class="sidebar-links">
+                    <li>
+                        <a href="#welcome" class="sidebar-link active">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path>
+                            </svg>
+                            <span>Overview</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#modules" class="sidebar-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                            </svg>
+                            <span>Learning Modules</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#weekly-activity" class="sidebar-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                            <span>Weekly Activity</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#skills" class="sidebar-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                            <span>Skill Progress</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#recent-activity" class="sidebar-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <polyline points="12 7 12 12 15 15"></polyline>
+                            </svg>
+                            <span>Recent Activity</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#profile" class="sidebar-link">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-utility-link">
+                    &larr; Back to Home
+                </a>
+                <!-- Returns directly to login page (no real session exists yet) -->
+                <a href="login.html" class="btn btn-outline sidebar-logout-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                    </svg>
+                    <span>Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ========================================
+             2. Main Workspace Column
+             ======================================== -->
+        <div class="dashboard-main-column">
+
+            <!-- Sticky Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        class="sidebar-toggle"
+                        id="sidebar-toggle"
+                        aria-label="Open navigation menu"
+                        aria-expanded="false"
+                        aria-controls="sidebar"
+                    >
+                        <span class="menu-bar"></span>
+                        <span class="menu-bar"></span>
+                        <span class="menu-bar"></span>
+                    </button>
+                    <span class="topbar-title">Student Dashboard</span>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="demo-badge">Demo Data Preview</span>
+                    <a href="#profile" class="user-chip" aria-label="Jump to Demo Student profile">
+                        <span class="avatar-circle avatar-sm" aria-hidden="true">DS</span>
+                        <span class="user-chip-name">Demo Student</span>
+                    </a>
+                </div>
+            </header>
+
+            <main class="dashboard-content">
+
+                <!-- ----------------------------------------
+                     3. Welcome Section
+                     ---------------------------------------- -->
+                <section id="welcome" class="dashboard-section" aria-labelledby="welcome-heading">
+                    <div class="welcome-card">
+                        <div class="welcome-text">
+                            <p class="welcome-eyebrow">Milestone 3 &middot; Frontend Preview</p>
+                            <h1 id="welcome-heading" class="welcome-title">
+                                Welcome back, Demo Student
+                            </h1>
+                            <p class="welcome-subtitle">
+                                Explore how your SpeakSmart AI workspace is organized. Every
+                                metric, chart bar, and activity entry below uses sample demo
+                                data until backend tracking is built.
+                            </p>
+                        </div>
+
+                        <div class="welcome-stats" aria-label="Sample summary figures (demo data)">
+                            <div class="stat-pill">
+                                <span class="stat-label">Sample Streak</span>
+                                <strong class="stat-value">4 days</strong>
+                            </div>
+                            <div class="stat-pill">
+                                <span class="stat-label">Sample Week Total</span>
+                                <strong class="stat-value" id="welcome-week-total">145 min</strong>
+                            </div>
+                            <div class="stat-pill">
+                                <span class="stat-label">Sample Entries</span>
+                                <strong class="stat-value" id="welcome-session-count">6 sessions</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="demo-notice" role="note">
+                        <strong>Note about demo data:</strong>
+                        All numbers, skill percentages, and activity entries on this page are
+                        hardcoded placeholder examples for UI demonstration only. They do not
+                        represent real student performance, and no database or AI service is
+                        connected yet.
+                    </div>
+                </section>
+
+                <!-- ----------------------------------------
+                     4. Learning Activity Cards
+                     ---------------------------------------- -->
+                <section id="modules" class="dashboard-section" aria-labelledby="modules-heading">
+                    <div class="dash-section-header">
+                        <div>
+                            <h2 id="modules-heading" class="dash-section-title">Learning Activities</h2>
+                            <p class="dash-section-subtitle">
+                                Choose a focus area to preview upcoming interactive practice modules.
+                            </p>
+                        </div>
+                        <span class="subtle-tag">Planned Modules</span>
+                    </div>
+
+                    <div class="modules-grid">
+
+                        <!-- Speaking Practice -->
+                        <article class="card module-card">
+                            <div class="module-card-top">
+                                <div class="icon-box icon-blue" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                        <line x1="12" y1="19" x2="12" y2="22"></line>
+                                    </svg>
+                                </div>
+                                <span class="status-chip">Planned</span>
+                            </div>
+                            <h3 class="card-title">Speaking Practice</h3>
+                            <p class="card-text">
+                                Build everyday fluency with guided conversation prompts and
+                                structured speaking routines.
+                            </p>
+                            <button
+                                type="button"
+                                class="btn btn-secondary btn-sm module-btn"
+                                data-module="speaking"
+                            >
+                                Preview Module
+                            </button>
+                        </article>
+
+                        <!-- Interview Preparation -->
+                        <article class="card module-card">
+                            <div class="module-card-top">
+                                <div class="icon-box icon-indigo" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                        <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+                                    </svg>
+                                </div>
+                                <span class="status-chip">Planned</span>
+                            </div>
+                            <h3 class="card-title">Interview Preparation</h3>
+                            <p class="card-text">
+                                Rehearse HR and technical questions tailored for internships
+                                and campus placement interviews.
+                            </p>
+                            <button
+                                type="button"
+                                class="btn btn-secondary btn-sm module-btn"
+                                data-module="interview"
+                            >
+                                Preview Module
+                            </button>
+                        </article>
+
+                        <!-- Grammar Practice -->
+                        <article class="card module-card">
+                            <div class="module-card-top">
+                                <div class="icon-box icon-blue" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 20h9"></path>
+                                        <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"></path>
+                                    </svg>
+                                </div>
+                                <span class="status-chip">Planned</span>
+                            </div>
+                            <h3 class="card-title">Grammar Practice</h3>
+                            <p class="card-text">
+                                Review sentence structure, tenses, and common phrasing slips
+                                with clear explanations.
+                            </p>
+                            <button
+                                type="button"
+                                class="btn btn-secondary btn-sm module-btn"
+                                data-module="grammar"
+                            >
+                                Preview Module
+                            </button>
+                        </article>
+
+                        <!-- Vocabulary Builder -->
+                        <article class="card module-card">
+                            <div class="module-card-top">
+                                <div class="icon-box icon-indigo" aria-hidden="true">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                    </svg>
+                                </div>
+                                <span class="status-chip">Planned</span>
+                            </div>
+                            <h3 class="card-title">Vocabulary Builder</h3>
+                            <p class="card-text">
+                                Strengthen your word choice with practical workplace terms,
+                                idioms, and clearer expressions.
+                            </p>
+                            <button
+                                type="button"
+                                class="btn btn-secondary btn-sm module-btn"
+                                data-module="vocabulary"
+                            >
+                                Preview Module
+                            </button>
+                        </article>
+
+                    </div>
+                </section>
+
+                <!-- ----------------------------------------
+                     5. Weekly Learning Activity Chart & Skill Progress
+                     ---------------------------------------- -->
+                <div class="analytics-grid">
+
+                    <!-- Weekly Chart -->
+                    <section
+                        id="weekly-activity"
+                        class="dashboard-section card chart-card"
+                        aria-labelledby="chart-heading"
+                    >
+                        <div class="dash-section-header compact">
+                            <div>
+                                <h2 id="chart-heading" class="dash-section-title">
+                                    Weekly Learning Activity
+                                </h2>
+                                <p class="dash-section-subtitle">
+                                    Sample practice minutes by day (placeholder data).
+                                </p>
+                            </div>
+                            <span class="subtle-tag">Demo Chart</span>
+                        </div>
+
+                        <p class="chart-readout" id="chart-readout" aria-live="polite">
+                            Select or hover a day to view sample minutes.
+                        </p>
+
+                        <!-- Bars are rendered by dashboard.js from DEMO_WEEKLY_ACTIVITY -->
+                        <div
+                            class="bar-chart"
+                            id="weekly-chart"
+                            role="img"
+                            aria-label="Sample bar chart of weekly learning minutes from Monday to Sunday"
+                        ></div>
+
+                        <div class="chart-footer">
+                            <span class="chart-legend">
+                                <span class="legend-dot" aria-hidden="true"></span>
+                                Sample minutes practiced
+                            </span>
+                            <strong id="chart-total-label">Total: 145 sample min</strong>
+                        </div>
+                    </section>
+
+                    <!-- Skill Progress Cards -->
+                    <section
+                        id="skills"
+                        class="dashboard-section skills-section"
+                        aria-labelledby="skills-heading"
+                    >
+                        <div class="dash-section-header compact">
+                            <div>
+                                <h2 id="skills-heading" class="dash-section-title">
+                                    Skill Progress
+                                </h2>
+                                <p class="dash-section-subtitle">
+                                    Sample layout placeholders — not real evaluations.
+                                </p>
+                            </div>
+                            <span class="subtle-tag">Demo Data</span>
+                        </div>
+
+                        <!-- Skill cards are rendered by dashboard.js from DEMO_SKILLS -->
+                        <div class="skills-grid" id="skills-grid"></div>
+                    </section>
+
+                </div>
+
+                <!-- ----------------------------------------
+                     6. Recent Learning Activity & Student Profile
+                     ---------------------------------------- -->
+                <div class="bottom-grid">
+
+                    <!-- Recent Learning Activity -->
+                    <section
+                        id="recent-activity"
+                        class="dashboard-section card activity-card"
+                        aria-labelledby="recent-heading"
+                    >
+                        <div class="dash-section-header compact">
+                            <div>
+                                <h2 id="recent-heading" class="dash-section-title">
+                                    Recent Learning Activity
+                                </h2>
+                                <p class="dash-section-subtitle">
+                                    Sample session log illustrating future activity tracking.
+                                </p>
+                            </div>
+                            <span class="subtle-tag">Demo Log</span>
+                        </div>
+
+                        <!-- Category filter buttons -->
+                        <div class="filter-bar" role="group" aria-label="Filter sample activity by category">
+                            <button type="button" class="filter-btn is-active" data-filter="All">All</button>
+                            <button type="button" class="filter-btn" data-filter="Speaking">Speaking</button>
+                            <button type="button" class="filter-btn" data-filter="Interview">Interview</button>
+                            <button type="button" class="filter-btn" data-filter="Grammar">Grammar</button>
+                            <button type="button" class="filter-btn" data-filter="Vocabulary">Vocabulary</button>
+                        </div>
+
+                        <!-- Rendered dynamically by dashboard.js -->
+                        <ul class="activity-list" id="activity-list"></ul>
+                    </section>
+
+                    <!-- Student Profile Section -->
+                    <section
+                        id="profile"
+                        class="dashboard-section card profile-card"
+                        aria-labelledby="profile-heading"
+                    >
+                        <div class="dash-section-header compact">
+                            <div>
+                                <h2 id="profile-heading" class="dash-section-title">
+                                    Student Profile
+                                </h2>
+                                <p class="dash-section-subtitle">Sample demo learner details.</p>
+                            </div>
+                            <span class="subtle-tag">Demo Profile</span>
+                        </div>
+
+                        <div class="profile-identity">
+                            <div class="avatar-circle avatar-lg" aria-hidden="true">DS</div>
+                            <div>
+                                <h3 class="profile-name">Demo Student</h3>
+                                <p class="profile-role">College Student &middot; Placement Prep</p>
+                            </div>
+                        </div>
+
+                        <dl class="profile-details">
+                            <div class="profile-row">
+                                <dt>Email</dt>
+                                <dd>student.demo@example.com</dd>
+                            </div>
+                            <div class="profile-row">
+                                <dt>Primary Goal</dt>
+                                <dd>Spoken English &amp; Interview Readiness</dd>
+                            </div>
+                            <div class="profile-row">
+                                <dt>Account Status</dt>
+                                <dd>UI Preview Only (No Database)</dd>
+                            </div>
+                        </dl>
+
+                        <p class="profile-note">
+                            Real profiles, saved goals, and editable settings will be connected
+                            in Phases 2 and 3 of the roadmap.
+                        </p>
+
+                        <a href="login.html" class="btn btn-outline profile-logout-btn">
+                            Log Out &amp; Return to Login
+                        </a>
+                    </section>
+
+                </div>
+
+            </main>
+
+            <footer class="dashboard-footer">
+                <p>
+                    &copy; <span id="dashboard-year">2026</span> SpeakSmart AI &middot;
+                    Milestone 3 Student Dashboard Preview (Demo Data Only).
+                </p>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- ========================================
+         Reusable "Planned Module" Info Modal
+         ======================================== -->
+    <div
+        class="modal-overlay"
+        id="module-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="module-modal-title"
+        aria-describedby="module-modal-description"
+        hidden
+    >
+        <div class="modal-box">
+            <button
+                type="button"
+                class="modal-close"
+                id="module-modal-close"
+                aria-label="Close dialog"
+            >
+                &times;
+            </button>
+
+            <p class="modal-badge" id="module-modal-badge">Planned Module</p>
+            <h2 id="module-modal-title" class="modal-title">Module Preview</h2>
+            <p id="module-modal-description" class="modal-description">
+                This interactive module is planned for an upcoming phase.
+            </p>
+            <p class="modal-note" id="module-modal-note">
+                This dashboard currently uses demo placeholder data with no live AI or backend.
+            </p>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-primary" id="module-modal-ok">
+                    Got It
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+
+</html>

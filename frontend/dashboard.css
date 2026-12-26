@@ -1,0 +1,947 @@
+/* ==========================================================================
+   SpeakSmart AI — Student Dashboard Stylesheet
+   Loaded AFTER style.css so it reuses brand colors, buttons, cards, and logos.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Overall Dashboard Shell (Sidebar + Main Column)
+   -------------------------------------------------------------------------- */
+.dashboard-page {
+    background-color: var(--color-bg-alt);
+    min-height: 100vh;
+}
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.dashboard-main-column {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   2. Sidebar Navigation
+   -------------------------------------------------------------------------- */
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background-color: #ffffff;
+    border-right: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 16px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 120;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px 16px;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 14px;
+}
+
+.sidebar-close {
+    display: none;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--color-text-muted);
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.sidebar-close:hover {
+    background-color: #f1f5f9;
+    color: var(--color-text);
+}
+
+.sidebar-mode-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: center;
+    color: var(--color-indigo);
+    background-color: var(--color-indigo-soft);
+    border: 1px solid #c7d2fe;
+    border-radius: var(--radius-pill);
+    padding: 5px 10px;
+    margin-bottom: 18px;
+}
+
+.sidebar-nav {
+    flex: 1;
+}
+
+.sidebar-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.sidebar-link:hover {
+    background-color: var(--color-blue-soft);
+    color: var(--color-primary);
+}
+
+.sidebar-link.active {
+    background: linear-gradient(135deg, var(--color-blue-soft), var(--color-indigo-soft));
+    color: var(--color-primary-dark);
+    font-weight: 700;
+}
+
+.sidebar-footer {
+    border-top: 1px solid var(--color-border);
+    padding-top: 16px;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-utility-link {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--color-text-light);
+    padding: 4px 8px;
+    transition: color var(--transition);
+}
+
+.sidebar-utility-link:hover {
+    color: var(--color-primary);
+}
+
+.sidebar-logout-btn {
+    width: 100%;
+    gap: 8px;
+    font-size: 0.9rem;
+    padding: 9px 14px;
+}
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 110;
+}
+
+.sidebar-overlay[hidden] {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. Sticky Top Utility Bar
+   -------------------------------------------------------------------------- */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    height: 68px;
+    padding: 0 28px;
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.topbar-left,
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.topbar-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.sidebar-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: #ffffff;
+}
+
+.demo-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #1e3a8a;
+    background-color: #dbeafe;
+    border: 1px solid #93c5fd;
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+}
+
+.user-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px 4px 4px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background-color: #ffffff;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-text);
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.user-chip:hover {
+    border-color: var(--color-primary);
+    background-color: var(--color-blue-soft);
+}
+
+.avatar-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-indigo));
+    flex-shrink: 0;
+}
+
+.avatar-sm {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+}
+
+.avatar-lg {
+    width: 56px;
+    height: 56px;
+    font-size: 1.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. Main Content Area & Section Headings
+   -------------------------------------------------------------------------- */
+.dashboard-content {
+    flex: 1;
+    padding: 28px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.dashboard-section {
+    scroll-margin-top: 88px;
+}
+
+.dash-section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.dash-section-header.compact {
+    margin-bottom: 16px;
+}
+
+.dash-section-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-text);
+    margin-bottom: 4px;
+}
+
+.dash-section-subtitle {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.subtle-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-light);
+    background-color: #f1f5f9;
+    border: 1px solid var(--color-border);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   5. Welcome Card & Demo Notice Banner
+   -------------------------------------------------------------------------- */
+.welcome-card {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-indigo-dark));
+    color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 30px 32px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.welcome-text {
+    max-width: 560px;
+}
+
+.welcome-eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #bfdbfe;
+    margin-bottom: 8px;
+}
+
+.welcome-title {
+    font-size: clamp(1.55rem, 3vw, 2.05rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.welcome-subtitle {
+    font-size: 0.96rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 0;
+}
+
+.welcome-stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.stat-pill {
+    min-width: 122px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.stat-label {
+    font-size: 0.74rem;
+    color: #dbeafe;
+}
+
+.stat-value {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.demo-notice {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background-color: var(--color-blue-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: var(--radius-sm);
+    font-size: 0.87rem;
+    color: #1e3a8a;
+}
+
+/* --------------------------------------------------------------------------
+   6. Learning Activity Cards
+   -------------------------------------------------------------------------- */
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.module-card {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.module-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #bfdbfe;
+}
+
+.module-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.module-card .icon-box {
+    margin-bottom: 0;
+}
+
+.status-chip {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-indigo);
+    background-color: var(--color-indigo-soft);
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+}
+
+.module-card .card-text {
+    font-size: 0.9rem;
+    flex: 1;
+    margin-bottom: 16px;
+}
+
+.module-btn {
+    width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   7. Weekly Learning Activity Chart & Skill Progress Grid
+   -------------------------------------------------------------------------- */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 24px;
+    align-items: stretch;
+}
+
+.chart-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+}
+
+.chart-readout {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    background-color: var(--color-blue-soft);
+    border: 1px solid #dbeafe;
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    margin-bottom: 18px;
+}
+
+.bar-chart {
+    flex: 1;
+    min-height: 220px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    align-items: end;
+    padding: 16px 8px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.chart-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.chart-value-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-text-light);
+    transition: color var(--transition);
+}
+
+.chart-bar-track {
+    width: 100%;
+    max-width: 40px;
+    height: 160px;
+    display: flex;
+    align-items: flex-end;
+    background-color: #f1f5f9;
+    border-radius: 8px 8px 4px 4px;
+    overflow: hidden;
+}
+
+.chart-bar-fill {
+    width: 100%;
+    border-radius: 8px 8px 4px 4px;
+    background: linear-gradient(180deg, var(--color-indigo), var(--color-primary));
+    transition: opacity var(--transition), transform var(--transition);
+}
+
+.chart-column:hover .chart-bar-fill,
+.chart-column:focus-visible .chart-bar-fill,
+.chart-column.is-selected .chart-bar-fill {
+    background: linear-gradient(180deg, var(--color-primary-dark), var(--color-indigo-dark));
+    opacity: 1;
+}
+
+.chart-column:hover .chart-value-label,
+.chart-column:focus-visible .chart-value-label,
+.chart-column.is-selected .chart-value-label {
+    color: var(--color-primary-dark);
+}
+
+.chart-day-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    padding-bottom: 10px;
+}
+
+.chart-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    font-size: 0.84rem;
+    color: var(--color-text-muted);
+}
+
+.chart-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-indigo));
+}
+
+/* Skill Progress Cards */
+.skills-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    flex: 1;
+}
+
+.skill-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.skill-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.skill-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0;
+}
+
+.skill-percent {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--color-primary-dark);
+}
+
+.skill-stage {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    margin: 0;
+}
+
+.skill-progress-track {
+    width: 100%;
+    height: 9px;
+    border-radius: var(--radius-pill);
+    background-color: #e2e8f0;
+    overflow: hidden;
+}
+
+.skill-progress-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, var(--color-primary), var(--color-indigo));
+}
+
+.skill-card.tone-indigo .skill-progress-fill {
+    background: linear-gradient(90deg, var(--color-indigo), #6366f1);
+}
+
+/* --------------------------------------------------------------------------
+   8. Recent Learning Activity & Profile Grid
+   -------------------------------------------------------------------------- */
+.bottom-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.activity-card,
+.profile-card {
+    padding: 24px;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.filter-btn {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border);
+    background-color: #ffffff;
+    color: var(--color-text-muted);
+    transition: background-color var(--transition), border-color var(--transition),
+        color var(--transition);
+}
+
+.filter-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.filter-btn.is-active {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-indigo));
+    border-color: transparent;
+    color: #ffffff;
+}
+
+.activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: #fcfdff;
+}
+
+.activity-main {
+    min-width: 0;
+}
+
+.activity-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin: 0 0 3px;
+}
+
+.activity-meta {
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+    margin: 0;
+}
+
+.activity-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.activity-category {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-blue-soft);
+    color: var(--color-primary-dark);
+}
+
+.activity-category.cat-interview,
+.activity-category.cat-vocabulary {
+    background-color: var(--color-indigo-soft);
+    color: var(--color-indigo-dark);
+}
+
+.activity-duration {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.activity-empty {
+    padding: 18px;
+    text-align: center;
+    color: var(--color-text-light);
+    font-size: 0.9rem;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-sm);
+}
+
+/* Student Profile Card */
+.profile-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--color-border);
+    margin-bottom: 16px;
+}
+
+.profile-name {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: var(--color-text);
+    margin: 0 0 2px;
+}
+
+.profile-role {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin: 0;
+}
+
+.profile-details {
+    margin: 0 0 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.profile-row dt {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-light);
+}
+
+.profile-row dd {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text);
+    word-break: break-word;
+}
+
+.profile-note {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    background-color: var(--color-blue-soft);
+    border: 1px solid #dbeafe;
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    margin-bottom: 16px;
+}
+
+.profile-logout-btn {
+    width: 100%;
+    font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. Footer
+   -------------------------------------------------------------------------- */
+.dashboard-footer {
+    border-top: 1px solid var(--color-border);
+    background-color: #ffffff;
+    padding: 16px 28px;
+    text-align: center;
+    font-size: 0.83rem;
+    color: var(--color-text-light);
+}
+
+.dashboard-footer p {
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   10. Responsive Breakpoints (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+    .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bottom-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 1024px) {
+    /* Turn sidebar into a slide-over drawer */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .sidebar-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .sidebar-toggle {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 768px) {
+    .topbar {
+        padding: 0 18px;
+    }
+
+    .dashboard-content {
+        padding: 20px 16px;
+        gap: 22px;
+    }
+
+    .welcome-card {
+        padding: 24px 20px;
+    }
+
+    .demo-badge {
+        display: none;
+    }
+
+    .user-chip-name {
+        display: none;
+    }
+
+    .user-chip {
+        padding: 3px;
+    }
+
+    .dash-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 560px) {
+    .modules-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-stats {
+        width: 100%;
+    }
+
+    .stat-pill {
+        flex: 1;
+        min-width: 96px;
+        padding: 10px 12px;
+    }
+
+    .bar-chart {
+        gap: 6px;
+    }
+
+    .chart-bar-track {
+        max-width: 28px;
+        height: 140px;
+    }
+
+    .activity-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .activity-right {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+    }
+}
