@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="Log in to SpeakSmart AI — frontend authentication UI preview."
+    >
+    <title>Login — SpeakSmart AI</title>
+
+    <!-- Reuse existing brand colors, typography, and buttons -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Auth-specific layout and form styles -->
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- ========================================
+         1. Compact Auth Header
+         ======================================== -->
+    <header class="site-header auth-header">
+        <nav class="container navbar" aria-label="Authentication navigation">
+            <a href="index.html" class="brand-logo" aria-label="SpeakSmart AI Home">
+                <img src="assets/logo.svg" alt="" width="36" height="36" aria-hidden="true">
+                <span class="brand-text">SpeakSmart <span class="brand-accent">AI</span></span>
+            </a>
+
+            <div class="auth-header-links">
+                <a href="index.html" class="auth-back-link">&larr; Back to Home</a>
+                <a href="register.html" class="btn btn-outline btn-sm">Create Account</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========================================
+         2. Login Card (Split Layout)
+         ======================================== -->
+    <main class="auth-main">
+        <div class="container">
+            <div class="auth-shell">
+
+                <!-- Left Panel: Brand & Context -->
+                <aside class="auth-brand-panel" aria-label="About SpeakSmart AI login">
+                    <p class="auth-panel-badge">SpeakSmart AI</p>
+                    <h1 class="auth-panel-title">
+                        Welcome back to your communication journey.
+                    </h1>
+                    <p class="auth-panel-text">
+                        Continue building clear spoken English, stronger grammar, and
+                        interview-ready confidence at your own pace.
+                    </p>
+
+                    <ul class="auth-highlights">
+                        <li>Guided AI conversation practice (planned)</li>
+                        <li>HR &amp; technical interview preparation (planned)</li>
+                        <li>Personalized grammar &amp; vocabulary feedback (planned)</li>
+                    </ul>
+                </aside>
+
+                <!-- Right Panel: Login Form -->
+                <section class="auth-form-panel" aria-labelledby="login-heading">
+                    <p class="auth-status-pill">UI Preview — Phase 1</p>
+                    <h2 id="login-heading" class="auth-form-title">Log in to your account</h2>
+                    <p class="auth-form-subtitle">
+                        Enter your details below to test client-side validation. No real
+                        login or data storage happens yet.
+                    </p>
+
+                    <!-- Honest feedback banner (shown after valid submit) -->
+                    <div
+                        class="form-banner form-banner-info"
+                        id="form-banner"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+                    <!-- novalidate lets our custom JS show consistent error messages -->
+                    <form id="login-form" class="auth-form" data-auth-mode="login" novalidate>
+
+                        <!-- Email Field -->
+                        <div class="form-group">
+                            <label for="login-email" class="form-label">Email address</label>
+                            <input
+                                type="email"
+                                id="login-email"
+                                name="email"
+                                class="form-input"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                aria-describedby="login-email-error"
+                                required
+                            >
+                            <p class="field-error" id="login-email-error" role="alert"></p>
+                        </div>
+
+                        <!-- Password Field with Show/Hide Toggle -->
+                        <div class="form-group">
+                            <label for="login-password" class="form-label">Password</label>
+                            <div class="password-wrapper">
+                                <input
+                                    type="password"
+                                    id="login-password"
+                                    name="password"
+                                    class="form-input password-input"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    aria-describedby="login-password-error"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-toggle-password="login-password"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                >
+                                    <!-- Eye icon (visible when password is hidden) -->
+                                    <svg class="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                        <circle cx="12" cy="12" r="3"></circle>
+                                    </svg>
+                                    <!-- Eye-off icon (visible when password is shown) -->
+                                    <svg class="icon-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                                        <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                                        <line x1="1" y1="1" x2="23" y2="23"></line>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="field-error" id="login-password-error" role="alert"></p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg auth-submit-btn">
+                            Log In
+                        </button>
+                    </form>
+
+                    <p class="auth-switch">
+                        Don't have an account?
+                        <a href="register.html" class="auth-switch-link">Create an account</a>
+                    </p>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================
+         3. Minimal Auth Footer
+         ======================================== -->
+    <footer class="auth-footer">
+        <div class="container">
+            <p>
+                &copy; <span id="auth-year">2026</span> SpeakSmart AI &middot;
+                Frontend UI preview (no real authentication connected yet).
+            </p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>

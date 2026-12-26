@@ -1,0 +1,396 @@
+/* ==========================================================================
+   SpeakSmart AI — Authentication Pages Stylesheet (login.html & register.html)
+   Loaded AFTER style.css so it reuses all brand variables and button styles.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Page Shell & Background
+   -------------------------------------------------------------------------- */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(37, 99, 235, 0.08), transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(79, 70, 229, 0.09), transparent 42%),
+        var(--color-bg-alt);
+}
+
+/* --------------------------------------------------------------------------
+   2. Compact Top Navigation Header
+   -------------------------------------------------------------------------- */
+.auth-header {
+    border-bottom-color: var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.auth-header-links {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.auth-back-link {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    transition: color var(--transition);
+}
+
+.auth-back-link:hover {
+    color: var(--color-primary);
+}
+
+/* --------------------------------------------------------------------------
+   3. Split Auth Card Layout
+   -------------------------------------------------------------------------- */
+.auth-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 44px 0;
+}
+
+.auth-shell {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    max-width: 960px;
+    margin: 0 auto;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+/* Left brand panel */
+.auth-brand-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 44px 40px;
+    color: #ffffff;
+    background: linear-gradient(155deg, var(--color-primary), var(--color-indigo-dark));
+}
+
+.auth-panel-badge {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background-color: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 20px;
+}
+
+.auth-panel-title {
+    font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+    line-height: 1.25;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+.auth-panel-text {
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 24px;
+}
+
+.auth-highlights {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.auth-highlights li {
+    position: relative;
+    padding-left: 24px;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.auth-highlights li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #93c5fd;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+/* Right form panel */
+.auth-form-panel {
+    padding: 44px 40px;
+    background-color: var(--color-surface);
+}
+
+.auth-status-pill {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-indigo);
+    background-color: var(--color-indigo-soft);
+    border: 1px solid #c7d2fe;
+    padding: 4px 11px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 14px;
+}
+
+.auth-form-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--color-text);
+    margin-bottom: 8px;
+}
+
+.auth-form-subtitle {
+    font-size: 0.94rem;
+    color: var(--color-text-muted);
+    margin-bottom: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Form Inputs, Labels & Password Toggle
+   -------------------------------------------------------------------------- */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.form-input {
+    width: 100%;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    color: var(--color-text);
+    background-color: #ffffff;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition), box-shadow var(--transition),
+        background-color var(--transition);
+}
+
+.form-input::placeholder {
+    color: #94a3b8;
+}
+
+.form-input:hover {
+    border-color: #cbd5e1;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+}
+
+/* Validation states */
+.form-input.is-invalid {
+    border-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+.form-input.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.form-input.is-valid {
+    border-color: #16a34a;
+}
+
+.form-input.is-valid:focus {
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+/* Password wrapper and toggle button */
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-input {
+    padding-right: 46px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--color-text-light);
+    transition: background-color var(--transition), color var(--transition);
+}
+
+.password-toggle:hover {
+    background-color: var(--color-blue-soft);
+    color: var(--color-primary);
+}
+
+/* Swap eye icons based on aria-pressed state */
+.password-toggle .icon-eye-off {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-eye {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-eye-off {
+    display: block;
+}
+
+/* Hints and error messages */
+.field-hint {
+    font-size: 0.82rem;
+    color: var(--color-text-light);
+    margin: 0;
+}
+
+.field-error {
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: #b91c1c;
+    margin: 0;
+    min-height: 0;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+/* Submit button & switch link */
+.auth-submit-btn {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.auth-switch {
+    text-align: center;
+    font-size: 0.92rem;
+    color: var(--color-text-muted);
+    margin: 22px 0 0;
+}
+
+.auth-switch-link {
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.auth-switch-link:hover {
+    color: var(--color-indigo);
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   5. Honest Feedback Banner
+   -------------------------------------------------------------------------- */
+.form-banner {
+    padding: 13px 15px;
+    border-radius: var(--radius-sm);
+    font-size: 0.89rem;
+    line-height: 1.45;
+    margin-bottom: 18px;
+}
+
+.form-banner[hidden] {
+    display: none;
+}
+
+.form-banner-info {
+    background-color: var(--color-blue-soft);
+    border: 1px solid #93c5fd;
+    color: #1e3a8a;
+}
+
+.form-banner-info strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   6. Minimal Footer
+   -------------------------------------------------------------------------- */
+.auth-footer {
+    padding: 18px 0 24px;
+    text-align: center;
+    font-size: 0.84rem;
+    color: var(--color-text-light);
+}
+
+.auth-footer p {
+    margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive Breakpoints (Tablet & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+    .auth-main {
+        padding: 28px 0;
+    }
+
+    .auth-shell {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+    }
+
+    /* Show the form first on smaller screens */
+    .auth-form-panel {
+        order: 1;
+        padding: 32px 28px;
+    }
+
+    .auth-brand-panel {
+        order: 2;
+        padding: 28px;
+    }
+}
+
+@media (max-width: 540px) {
+    .auth-header .navbar {
+        gap: 12px;
+    }
+
+    .auth-back-link {
+        display: none;
+    }
+
+    .auth-form-panel,
+    .auth-brand-panel {
+        padding: 24px 20px;
+    }
+}
