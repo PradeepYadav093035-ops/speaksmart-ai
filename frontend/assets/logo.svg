@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none">
+  <defs>
+    <linearGradient id="brandGradient" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#4F46E5" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded square badge -->
+  <rect width="40" height="40" rx="11" fill="url(#brandGradient)" />
+  <!-- Speech bubble outline -->
+  <path
+    d="M11 16C11 12.686 13.686 10 17 10H23C26.314 10 29 12.686 29 16V21C29 24.314 26.314 27 23 27H18.5L13.5 31V27H17C13.686 27 11 24.314 11 21V16Z"
+    fill="#FFFFFF"
+    fill-opacity="0.96"
+  />
+  <!-- Sound wave bars inside the bubble -->
+  <rect x="15.5" y="16.5" width="2.4" height="5" rx="1.2" fill="#2563EB" />
+  <rect x="19" y="13.5" width="2.4" height="11" rx="1.2" fill="#4F46E5" />
+  <rect x="22.5" y="16.5" width="2.4" height="5" rx="1.2" fill="#2563EB" />
+</svg>
